@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>OMNIA AI</title>
+
+<style>
+:root {
+  --bg: #080d18;
+  --panel: #111a2b;
+  --line: #26344b;
+  --text: #edf3ff;
+  --muted: #9aabc4;
+  --accent: #72e0d1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -20%, #1a3150, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  width: min(760px, 100%);
+  margin: auto;
+  padding: 28px 18px 56px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 54px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 7px 11px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -.05em;
+  margin: 12px 0;
+}
+
+.hero p {
+  color: var(--muted);
+}
+
+.panel {
+  background: linear-gradient(160deg, #152238, #0e1727);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 130px;
+  resize: vertical;
+  background: #091221;
+  border: 1px solid #30425e;
+  border-radius: 12px;
+  color: white;
+  padding: 14px;
+  font: inherit;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  background: linear-gradient(90deg, #6de0d0, #83a9ff);
+  color: #081321;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .55;
+}
+
+.result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #091221;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px;
+  margin-top: 14px;
+  font-size: 13px;
+  min-height: 48px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.meta div {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+
+.meta strong {
+  display: block;
+  font-size: 12px;
+}
+
+.meta span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  color: #71829b;
+  font-size: 12px;
+  margin-top: 26px;
+}
+
+@media(max-width:480px) {
+  .meta {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header class="top">
+  <div class="brand">OMNIA AI</div>
+  <div class="status" id="connection">
+    ● Backend belum diperiksa
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">
+    ONE INTELLIGENCE · MANY AI · ONE MISSION
+  </div>
+
+  <h1>Think beyond<br>one AI.</h1>
+
+  <p>
+    Satu ruang kerja untuk mengarahkan kecerdasan buatan.
+  </p>
+</section>
+
+<section class="panel">
+
+  <label for="task">
+    Apa yang ingin OMNIA kerjakan?
+  </label>
+
+  <textarea
+    id="task"
+    placeholder="Tuliskan tujuan atau proyek yang ingin dikerjakan..."
+  ></textarea>
+
+  <button id="send">
+    Kirim Perintah
+  </button>
+
+  <div class="result" id="result">
+    OMNIA siap menerima perintah.
+    AI Engine belum dihubungkan.
+  </div>
+
+  <div class="meta">
+    <div>
+      <strong>OMNIA CORE</strong>
+      <span>FastAPI Backend</span>
+    </div>
+
+    <div>
+      <strong>Multi-AI</strong>
+      <span>Dalam Pengembangan</span>
+    </div>
+
+    <div>
+      <strong>Project Autopilot</strong>
+      <span>Direncanakan</span>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  OMNIA AI · Fondasi sedang dibangun
+</footer>
+
+</main>
+
+<script>
+// URL backend akan diisi setelah deployment Vercel.
+const API_BASE = "https://GANTI-DENGAN-URL-VERCEL";
+
+const connection = document.getElementById("connection");
+const result = document.getElementById("result");
+const send = document.getElementById("send");
+const task = document.getElementById("task");
+
+async function checkBackend() {
+
+  if (API_BASE.includes("GANTI-DENGAN-URL")) {
+    connection.textContent = "● Backend belum dikonfigurasi";
+    return;
+  }
+
+  try {
+    const response = await fetch(API_BASE + "/health");
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const data = await response.json();
+
+    connection.textContent =
+      data.status === "healthy"
+      ? "● Backend terhubung"
+      : "● Backend merespons";
+
+  } catch (error) {
+    connection.textContent = "● Backend tidak terjangkau";
+  }
+}
+
+send.addEventListener("click", async () => {
+
+  const value = task.value.trim();
+
+  if (!value) {
+    result.textContent = "Tuliskan perintah terlebih dahulu.";
+    return;
+  }
+
+  if (API_BASE.includes("GANTI-DENGAN-URL")) {
+    result.textContent =
+      "Frontend sudah dibuat. Backend belum dikonfigurasi.";
+    return;
+  }
+
+  send.disabled = true;
+  result.textContent = "Mengirim perintah ke OMNIA CORE...";
+
+  try {
+
+    const response = await fetch(API_BASE + "/task", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        task: value
+      })
+    });
+
+    const data = await response.json();
+
+    result.textContent = JSON.stringify(data, null, 2);
+
+  } catch (error) {
+
+    result.textContent =
+      "Gagal menghubungi backend: " + error.message;
+
+  } finally {
+    send.disabled = false;
+  }
+
+});
+
+checkBackend();
+</script>
+
+</body>
+</html>
